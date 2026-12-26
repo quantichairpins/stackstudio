@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#102b25"><meta name="apple-mobile-web-app-capable" content="yes">
+<title>Stack Studio</title><meta name="description" content="Practice your Mnemonica stack, one card at a time.">
+<link rel="stylesheet" href="style.css?v=clear-misses1"><link rel="preload" as="image" href="court-portraits.webp">
+</head>
+<body><main class="app">
+<header><div class="brand"><span class="mark">♠</span><div><h1>Stack Studio</h1><p>Mnemonica · Juan Tamariz</p></div></div><div class="header-actions"><button class="plain ref-top" id="reference" aria-label="Open full stack reference">Stack <span>▤</span></button><button class="outline settings-top" id="settingsOpen" aria-label="App settings" aria-haspopup="dialog" aria-controls="settingsDialog">⚙</button></div></header>
+<nav class="tabs" aria-label="Training mode"><button data-mode="position" class="active" aria-pressed="true"># → Card</button><button data-mode="card" aria-pressed="false">Card → #</button></nav>
+<section class="settings" aria-label="Practice settings">
+<label>Order<select id="order"></select></label><label>Deck range<select id="range"><option value="all">All 52 cards</option><option value="1">Positions 1–13</option><option value="2">Positions 14–26</option><option value="3">Positions 27–39</option><option value="4">Positions 40–52</option><option value="missed">Missed cards</option></select></label>
+</section>
+<section class="trainer" id="trainer">
+<div class="progress-line"><span id="counter">1 / 52</span><span id="score"></span></div><div class="progress-track"><div id="progress"></div></div>
+<p class="prompt" id="prompt">Which card is at this position?</p>
+<div class="stage" id="stage" role="button" tabindex="0" aria-label="Reveal answer"></div>
+<p class="answer-line" id="answerLine" aria-live="polite"></p>
+<div class="practice-controls" id="practiceControls"><div id="grade" class="grade" hidden><button id="miss" class="miss">Again</button><button id="correct" class="correct">Got it</button></div></div>
+<div class="nav-row"><button id="prev" class="outline" aria-label="Previous card">‹ Previous</button><button id="restart" class="plain">Restart</button><button id="next" class="outline" aria-label="Next card">Next ›</button></div>
+<div id="recitationControls" class="recitation-controls">
+  <button id="play" class="primary" disabled>▶ Recite</button>
+  <p id="audioStatus" class="subtle" aria-live="polite"></p>
+  <audio id="recitationAudio" preload="auto" playsinline></audio>
+</div>
+
+</section>
+<section id="summary" class="trainer summary" hidden></section>
+<footer><span aria-live="polite"><span id="missedCount">0</span> cards to revisit</span><button class="plain" id="resetMissed" aria-haspopup="dialog" aria-controls="clearMissedDialog" disabled>Clear misses</button></footer>
+</main>
+<dialog id="referenceDialog"><div class="dialog-header"><div><h2>Mnemonica stack</h2><p>Complete 52-card reference</p></div><button id="closeRef" class="outline" aria-label="Close reference">✕</button></div><nav class="tabs ref-tabs" aria-label="Stack reference direction"><button id="refPosition" class="active" aria-pressed="true"># → Card</button><button id="refCard" aria-pressed="false">Card → #</button></nav><div id="refList" class="reference-list" role="list" aria-label="Stack cards"></div><p class="source">Stack order: <a href="https://ulearnmagic.com/mnemonica-stack-order-juan-tamariz/" target="_blank" rel="noopener">reference</a></p></dialog>
+<dialog id="settingsDialog" aria-labelledby="settingsTitle">
+  <div class="dialog-header"><h2 id="settingsTitle">Settings</h2><button id="settingsClose" class="outline" aria-label="Close settings">✕</button></div>
+  <div class="app-options">
+    <label>Stack<select id="stackChoice"><option value="mnemonica">Mnemonica — Juan Tamariz</option></select></label>
+    <label>Recitation language<select id="language"><option value="en">English</option><option value="fr" selected>Français (Canada)</option></select></label>
+    <label>Voice speed<select id="speed"><option value=".8">Slow</option><option value="1" selected>Normal</option><option value="1.2">Fast</option></select></label>
+    <label>Recall pause<select id="pace"><option value="1">1 sec</option><option value="2" selected>2 sec</option><option value="3">3 sec</option><option value="5">5 sec</option><option value="8">8 sec</option></select></label>
+  </div>
+  <button id="settingsDone" class="primary">Done</button>
+</dialog>
+<dialog id="clearMissedDialog" aria-labelledby="clearMissedTitle" aria-describedby="clearMissedMessage">
+  <div class="dialog-header"><h2 id="clearMissedTitle">Clear missed cards?</h2></div>
+  <p id="clearMissedMessage"></p>
+  <div class="dialog-actions"><button id="clearMissedCancel" class="outline" autofocus>Cancel</button><button id="clearMissedConfirm" class="primary">Clear misses</button></div>
+</dialog>
+<script src="recitation.js?v=natural3"></script>
+<script src="app.js?v=clear-misses1"></script>
+</body></html>
